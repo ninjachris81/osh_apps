@@ -38,6 +38,8 @@ public abstract class ActorBase<VALUE_TYPE extends ActorBase, NATIVE_TYPE> exten
 			return new DBActor(id, this.getClass().getSimpleName(), getValueGroup().getId(), getValueType().getValue(), getValueTimeout(), false);
 		} else if (this instanceof  AudioPlaybackActor) {
 			return new DBActor(id, this.getClass().getSimpleName(), getValueGroup().getId(), getValueType().getValue(), getValueTimeout(), false);
+		} else if (this instanceof  TimerActor) {
+			return new DBActor(id, this.getClass().getSimpleName(), getValueGroup().getId(), getValueType().getValue(), getValueTimeout(), false);
 		} else {
 			throw new RuntimeException("Unsupported type");
 		}

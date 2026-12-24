@@ -2,7 +2,6 @@ package com.osh.ui.home;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.database.Observable;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.icu.number.LocalizedNumberFormatter;
@@ -30,7 +29,6 @@ import com.osh.core.actor.DigitalActor;
 import com.osh.core.log.LogFacade;
 import com.osh.core.service.IServiceContext;
 import com.osh.core.service.IStaticConfigurationService;
-import com.osh.core.service.IUserService;
 import com.osh.core.user.User;
 import com.osh.core.utils.OshValueFormats;
 import com.osh.core.value.BooleanValue;
@@ -41,6 +39,7 @@ import com.osh.core.value.StringValue;
 import com.osh.core.value.enums.EnergyMode;
 import com.osh.core.value.enums.EnergyTrend;
 import com.osh.core.value.enums.HomeConnectOperationalState;
+import com.osh.ui.shared.SharedModelBindings;
 import com.osh.wbb12.WBB12_Enums;
 import com.osh.wbb12.WBB12_Input_Registers;
 import com.osh.wbb12.service.IWBB12Service;
@@ -75,6 +74,8 @@ public class HomeViewModelBase extends ViewModel {
 
     public final ObservableField<Drawable> currentTrendIcon = new ObservableField<>();
     public final ObservableField<ColorStateList> currentTrendIconTint = new ObservableField<>();
+
+    public final ObservableField<Integer> dryTowelSecLeft = new ObservableField<>(0);
 
     public final ObservableField<Drawable> weatherTodayIcon = new ObservableField<>();
     public final ObservableField<Drawable> weatherTomorrowIcon = new ObservableField<>();
@@ -187,6 +188,10 @@ public class HomeViewModelBase extends ViewModel {
         }, true, () -> {return this != null; });
     }
 
+    protected void setupDryTowel() {
+        SharedModelBindings.bindDryTowel(serviceContext.getActorService(), dryTowelSecLeft);
+    }
+
     protected void setupMusic() {
         serviceContext.getAudioActorService().getPlayingMusicCount().addItemChangeListener(musicPlayingCount::set, true, () -> { return this != null; });
     }
@@ -273,7 +278,9 @@ public class HomeViewModelBase extends ViewModel {
         final int index = waterLevels.size();
         waterLevels.add(new ObservableField<>());
         DoubleValue valueLevel = (DoubleValue) serviceContext.getValueService().getValue(fullIdLevel);
-        valueLevel.addItemChangeListener(item -> {waterLevels.get(index).set(item.getValue(Double.valueOf(0)).floatValue());}, true, () -> {return this != null;});
+        valueLevel.addItemChangeListener(item -> {
+            waterLevels.get(index).set(item.getValue(Double.valueOf(0)).floatValue() / 1000);
+        }, true, () -> {return this != null;});
 
         final int index2 = waterFlows.size();
         waterFlows.add(new ObservableField<>());

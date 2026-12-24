@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools">
+
+<data>
+    <import type="com.osh.util.TemperatureConverter" />
+    <variable
+        name="homeData"
+        type="com.osh.ui.mobile.ACModel" />
+</data>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/airConditionerState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Air Conditioner"
+            android:checked="@{homeData.powerState}"
+            android:enabled="@{homeData.powerStateEnabled}"
+            />
+
+        <NumberPicker
+            android:id="@+id/presetTemperature"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:value="@{TemperatureConverter.doubleToInt(homeData.presetTemperature)}"
+            android:enabled="@{homeData.presetTemperatureEnabled}"
+            />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/operationMode"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:checkedIndex="@={homeData.operationMode}"
+        >
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/operationMode0"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:icon="@drawable/ic_thermometer_auto"
+            app:iconPadding="0dp"
+            app:iconGravity="textStart"
+            />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/operationMode1"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:icon="@drawable/ic_snowflake"
+            app:iconPadding="0dp"
+            app:iconGravity="textStart"
+             />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/operationMode2"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:icon="@drawable/ic_heat_wave"
+            app:iconPadding="0dp"
+            app:iconGravity="textStart"
+            />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/operationMode3"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:icon="@drawable/ic_fan"
+            app:iconPadding="0dp"
+            app:iconGravity="textStart"
+            />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/operationMode4"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:icon="@drawable/ic_hair_dryer"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            />
+
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    </LinearLayout>
+
+</layout>

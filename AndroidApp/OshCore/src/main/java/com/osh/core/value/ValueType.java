@@ -34,6 +34,7 @@ public enum ValueType {
     VT_TYPE_AUDIO_VOLUME(61),
     VT_ALARM_SOUND(62),
     VT_SOUND_URL(63),
+    VT_SOUND_CURRENT_TITLE(64),
 
     VT_DOOR_OPENER(70),
 

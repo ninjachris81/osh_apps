@@ -133,7 +133,7 @@ dependencies {
     def lottieVersion = '6.6.1'
     implementation "com.airbnb.android:lottie:$lottieVersion"
 
-    debugImplementation 'org.slf4j:slf4j-android:1.7.36'
+    implementation 'org.slf4j:slf4j-android:1.7.36'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'

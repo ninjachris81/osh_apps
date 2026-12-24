@@ -64,5 +64,6 @@ public class HomeViewModel extends HomeViewModelBase {
         setupWater();
         setupExceed();
         setupWaterTank();
+        setupDryTowel();
     }
 }

@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.osh.activity.MainActivityMobile;
 import com.osh.core.actor.ActorCmds;
+import com.osh.core.actor.TimerActor;
 import com.osh.core.actor.ToggleActor;
 import com.osh.core.service.IServiceContext;
 import com.osh.core.value.ValueType;
@@ -23,6 +24,7 @@ import com.osh.ui.mobile.MiscModel;
 import com.osh.ui.mobile.MiscModelFactory;
 import com.osh.ui.mobile.ShuttersModel;
 import com.osh.ui.mobile.ShuttersModelFactory;
+import com.osh.ui.shared.SharedFragmentBehaviors;
 
 public class MobileMiscFragment extends Fragment {
 
@@ -44,14 +46,7 @@ public class MobileMiscFragment extends Fragment {
 
         binding = FragmentMobileMiscBinding.inflate(inflater, container, false);
 
-        binding.dryTowelBtn.setOnClickListener(view -> {
-            // TODO: start timer
-        });
-
-        binding.airConditionerState.setOnClickListener(view -> {
-            ToggleActor airConditioner = (ToggleActor) serviceContext.getActorService().getActor("airconditioner.dg");
-            serviceContext.getActorService().publishCmd(airConditioner, ActorCmds.ACTOR_CMD_TOGGLE);
-        });
+        SharedFragmentBehaviors.prepareDryTowelButton(binding.dryTowelBtn, serviceContext.getActorService());
 
         model = new ViewModelProvider(mainActivity, new MiscModelFactory(serviceContext)).get(MiscModel.class);
 

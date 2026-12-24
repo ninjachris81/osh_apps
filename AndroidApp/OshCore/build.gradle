@@ -60,7 +60,7 @@ dependencies {
 
     implementation 'com.google.dagger:hilt-android:2.53'
 
-    debugImplementation 'org.slf4j:slf4j-android:1.7.36'
+    implementation 'org.slf4j:slf4j-android:1.7.36'
 
     implementation 'org.apache.commons:commons-lang3:3.17.0'
     implementation 'org.apache.commons:commons-text:1.12.0'

@@ -15,6 +15,7 @@ import com.osh.core.actor.AudioPlaybackActor;
 import com.osh.core.actor.DigitalActor;
 import com.osh.core.actor.DoorActor;
 import com.osh.core.actor.ShutterActor;
+import com.osh.core.actor.TimerActor;
 import com.osh.core.actor.ToggleActor;
 import com.osh.core.actor.ValueActor;
 import com.osh.core.configuration.StaticConfigurationItem;
@@ -136,6 +137,13 @@ public class DatamodelBase extends Identifyable {
 
 	public ActorBase addDoorActor(ValueGroup valueGroup, String id, ValueType valueType, int timeout) {
 		DoorActor actor = new DoorActor(valueGroup, id, valueType);
+		actor.withValueTimeout(timeout);
+		actors.put(actor.getFullId(), actor);
+		return actor;
+	}
+
+	public ActorBase addTimerActor(ValueGroup valueGroup, String id, ValueType valueType, int timeout) {
+		TimerActor actor = new TimerActor(valueGroup, id, valueType);
 		actor.withValueTimeout(timeout);
 		actors.put(actor.getFullId(), actor);
 		return actor;

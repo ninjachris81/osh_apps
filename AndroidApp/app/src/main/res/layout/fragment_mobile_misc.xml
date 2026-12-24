@@ -19,17 +19,9 @@ xmlns:tools="http://schemas.android.com/tools">
             android:id="@+id/dryTowelBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Dry towel"
+            android:text="@{homeData.dryTowelSecLeft > 0 ? @string/dry_towel_active(homeData.dryTowelSecLeft) : @string/dry_towel}"
+            tools:text="Dry towel (60 s)"
             app:icon="@drawable/ic_hair_dryer" />
-
-
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/airConditionerState"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Air Conditioner"
-            android:checked="@{homeData.airConditionerState}"
-            />
 
     </LinearLayout>
 

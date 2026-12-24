@@ -342,9 +342,10 @@
                         android:insetBottom="0dp"
                         android:textSize="18dp"
                         android:textAlignment="textStart"
-                        android:text='@{ "\uD83D\uDEBD " + String.format("%.0f", homeData.waterLevels[0]) + "l " + (homeData.waterFlows[0] > 0 ? "\u2191" : "") + "\n\u2744 " + String.format("%.0f", homeData.waterLevels[1]) + "l " + (homeData.waterFlows[1] > 0 ? "\u2191" : "") + "\n\u2668  " + String.format("%.0f", homeData.waterLevels[2]) + "l " + (homeData.waterFlows[2] > 0 ? "\u2191" : "") + "\n\u2698   " + String.format("%.0f", homeData.waterLevels[3]) + "l " + (homeData.waterFlows[3] > 0 ? "\u2191" : "")}'
+                        android:text='@{ "\uD83D\uDEBD " + String.format("%.1f", homeData.waterLevels[0]) + "m³ " + (homeData.waterFlows[0] > 0 ? "\u2191" : "") + "\n\u2744 " + String.format("%.1f", homeData.waterLevels[1]) + "m³ " + (homeData.waterFlows[1] > 0 ? "\u2191" : "") + "\n\u2668  " + String.format("%.1f", homeData.waterLevels[2]) + "m³ " + (homeData.waterFlows[2] > 0 ? "\u2191" : "") + "\n\u2698   " + String.format("%.1f", homeData.waterLevels[3]) + "m³ " + (homeData.waterFlows[3] > 0 ? "\u2191" : "")}'
                         android:clickable="true"
                         android:singleLine="false"
+                        android:textAllCaps="false"
                         android:maxLines="4"
                         />
 
@@ -561,7 +562,7 @@
 
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/app5"
+                        android:id="@+id/dryTowelBtn"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_rowWeight="1"
@@ -569,7 +570,9 @@
                         android:layout_gravity="fill"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
-                        app:icon="@drawable/ic_cloud_question_outline"
+                        android:text="@{homeData.dryTowelSecLeft > 0 ? @string/dry_towel_active(homeData.dryTowelSecLeft) : @string/dry_towel}"
+                        tools:text="Dry towel (60 s)"
+                        app:icon="@drawable/ic_hair_dryer"
                         app:iconGravity="textTop"
                         app:iconSize="70dp"
                         app:iconPadding="0dp"

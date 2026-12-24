@@ -24,6 +24,12 @@
         tools:layout="@layout/fragment_mobile_audio" />
 
     <fragment
+        android:id="@+id/nav_mobile_ac"
+        android:name="com.osh.ui.home.MobileACFragment"
+        android:label="@string/mobile_menu_ac"
+        tools:layout="@layout/fragment_mobile_ac" />
+
+    <fragment
         android:id="@+id/nav_mobile_misc"
         android:name="com.osh.ui.home.MobileMiscFragment"
         android:label="@string/mobile_menu_misc"

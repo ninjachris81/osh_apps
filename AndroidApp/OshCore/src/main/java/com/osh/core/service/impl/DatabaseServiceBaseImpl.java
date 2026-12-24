@@ -130,7 +130,9 @@ public abstract class DatabaseServiceBaseImpl implements IDatabaseService {
                 }
             } else if (actor.getClassType().equals("DoorActor")) {
                 act = datamodel.addDoorActor(valueGroup, actor.getId(), ValueType.of(actor.getValueType()), actor.getValueTimeout());
-            } else {
+            } else if (actor.getClassType().equals("TimerActor"))
+                act = datamodel.addTimerActor(valueGroup, actor.getId(), ValueType.of(actor.getValueType()), actor.getValueTimeout());
+            else {
                 LogFacade.w(TAG, "Unknown class type: " + actor.getClassType());
             }
         }

@@ -17,6 +17,10 @@
             android:icon="@drawable/ic_music"
             android:title="@string/mobile_menu_audio" />
         <item
+            android:id="@+id/nav_mobile_ac"
+            android:icon="@drawable/ic_thermometer_auto"
+            android:title="@string/mobile_menu_ac" />
+        <item
             android:id="@+id/nav_mobile_misc"
             android:icon="@drawable/ic_cog"
             android:title="@string/mobile_menu_misc" />

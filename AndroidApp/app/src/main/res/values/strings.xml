@@ -109,6 +109,9 @@
     <string name="fronius_inverter_url_key">fronius_inverter_url_key</string>
     <string name="fronius_inverter_url">Inverter URL</string>
 
+    <string name="dry_towel">Dry towel</string>
+    <string name="dry_towel_active">Dry towel (%1$d s)</string>
+
 
     <string name="large_text">
         "Material is the metaphor.\n\n"
@@ -215,4 +218,5 @@
     <string name="mobile_menu_shutters">Shutters</string>
     <string name="mobile_menu_audio">Audio</string>
     <string name="mobile_menu_misc">Misc</string>
+    <string name="mobile_menu_ac">AC</string>
 </resources>

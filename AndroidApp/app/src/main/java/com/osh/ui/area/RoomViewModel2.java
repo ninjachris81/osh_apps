@@ -86,17 +86,20 @@ public class RoomViewModel2 extends ViewModel implements Serializable {
     private void initLightStates() {
         List<ActorBase> lightToggleActors = serviceContext.getActorService().getActors(room, ValueType.VT_VIRTUAL_ACTOR);
         for (int index = 0; index < lightToggleActors.size(); index++) {
-            ToggleActor lightToggleActor = (ToggleActor) lightToggleActors.get(index);
-            roomLightToggleActors.add(lightToggleActor);
+            ActorBase actor = lightToggleActors.get(index);
+            if (actor.getId().startsWith("light")) {
+                ToggleActor lightToggleActor = (ToggleActor) lightToggleActors.get(index);
+                roomLightToggleActors.add(lightToggleActor);
 
-            ObservableBoolean state = new ObservableBoolean(false);
-            lightStates.add(state);
+                ObservableBoolean state = new ObservableBoolean(false);
+                lightStates.add(state);
 
-            lightToggleActor.addItemChangeListener(item -> {
-                state.set(item.getValue(false));
-            }, true, () -> {
-                return this != null;
-            });
+                lightToggleActor.addItemChangeListener(item -> {
+                    state.set(item.getValue(false));
+                }, true, () -> {
+                    return this != null;
+                });
+            }
         }
     }
 

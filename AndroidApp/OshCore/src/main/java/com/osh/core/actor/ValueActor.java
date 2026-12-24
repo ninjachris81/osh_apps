@@ -3,11 +3,15 @@ package com.osh.core.actor;
 import com.osh.core.value.ValueGroup;
 import com.osh.core.value.ValueType;
 
-public class ValueActor extends ActorBase {
+public class ValueActor<VALUE_TYPE> extends ActorBase<ValueActor, VALUE_TYPE> {
 
     @Override
-    protected Object _updateValue(Object newValue) {
-        return newValue;
+    protected VALUE_TYPE _updateValue(Object newValue) {
+        if (newValue != null) {
+            return (VALUE_TYPE) newValue;
+        } else {
+            return null;
+        }
     }
 
     public ValueActor(ValueGroup valueGroup, String id, ValueType valueType) {

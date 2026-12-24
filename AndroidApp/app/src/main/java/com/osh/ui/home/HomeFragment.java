@@ -37,11 +37,13 @@ import com.osh.activity.OshApplication;
 import com.osh.activity.WebviewActivity;
 import com.osh.core.actor.ActorCmds;
 import com.osh.core.actor.DigitalActor;
+import com.osh.core.actor.TimerActor;
 import com.osh.databinding.FragmentHomeBinding;
 import com.osh.core.log.LogFacade;
 import com.osh.core.service.IServiceContext;
 import com.osh.core.value.BooleanValue;
 import com.osh.core.value.EnumValue;
+import com.osh.ui.shared.SharedFragmentBehaviors;
 import com.osh.wbb12.service.IWBB12Service;
 
 public class HomeFragment extends Fragment implements HomeViewModel.IBatteryDataChangeListener {
@@ -132,6 +134,8 @@ public class HomeFragment extends Fragment implements HomeViewModel.IBatteryData
         binding.weatherTomorrow2.setOnClickListener(v -> {openWeatherDetails();});
 
         binding.waterInfos.setOnClickListener(v -> {openWaterDetails(app.getApplicationConfig().getGrafana().getWaterUrl());});
+
+        SharedFragmentBehaviors.prepareDryTowelButton(binding.dryTowelBtn, serviceContext.getActorService());
 
         binding.windowStateInfos.setOnClickListener(v -> {
             // TODO
